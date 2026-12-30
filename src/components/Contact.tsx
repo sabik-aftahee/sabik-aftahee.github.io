@@ -2,7 +2,7 @@ import { profile } from "@/content/profile";
 
 export function Contact({ cvHref, updated }: { cvHref?: string; updated: string }) {
     return (
-        // Extra bottom room lets the tour's last stop scroll clear of the avatar's speech bubble.
+        // Extra bottom room lets the tour's last stop scroll clear of the tour's panel.
         <section
             id="contact"
             className="scroll-mt-28 border-t border-rule pt-14 pb-40 sm:pt-20 sm:pb-52 lg:scroll-mt-20"
@@ -33,7 +33,13 @@ export function Contact({ cvHref, updated }: { cvHref?: string; updated: string 
                     ))}
                 </p>
             </div>
-            <p className="mt-16 text-sm text-ink-3">Updated {updated}</p>
+            <p className="mt-16 text-sm text-ink-3">
+                Updated {updated}. The lung scan in the tour is from{" "}
+                <a className="link" href="https://doi.org/10.5281/zenodo.3835682">
+                    Learn2Reg Lung CT
+                </a>
+                , CC BY 4.0, with the outline drawn on top.
+            </p>
         </section>
     );
 }
