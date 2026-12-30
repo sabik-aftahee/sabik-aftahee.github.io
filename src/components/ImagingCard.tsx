@@ -7,13 +7,15 @@ import { pubById } from "@/content/publications";
 
 /** Papers take their title, authors, venue and paper link from the publication list; projects carry their own. */
 function describe(entry: ImagingPaper | ImagingProject) {
-    if (!("pubId" in entry)) return { id: entry.id, title: entry.title, meta: entry.meta, links: entry.links };
+    if (!("pubId" in entry))
+        return { id: entry.id, title: entry.title, meta: entry.meta, links: entry.links, award: undefined };
     const pub = pubById(entry.pubId);
     const links: Link[] = pub.href ? [{ label: "Paper", href: pub.href }, ...entry.links] : entry.links;
     return {
         id: pub.id,
         title: pub.title,
         meta: `Paper · ${pub.venueShort}`,
+        award: pub.note,
         links,
     };
 }
@@ -43,7 +45,7 @@ function Point({ label, children }: { label: string; children: string }) {
 
 /** One piece of imaging work: picture, venue, title, the finding in a sentence or two, and links. Details fold out. */
 export function ImagingCard({ entry, eager }: { entry: ImagingPaper | ImagingProject; eager?: boolean }) {
-    const { id, title, meta, links } = describe(entry);
+    const { id, title, meta, links, award } = describe(entry);
     const { figure, example } = entry;
     const caption = example?.caption ?? figure.caption;
 
@@ -55,6 +57,7 @@ export function ImagingCard({ entry, eager }: { entry: ImagingPaper | ImagingPro
             </div>
             <div className="flex flex-1 flex-col p-5">
                 <p className="text-sm text-ink-2">{meta}</p>
+                {award && <p className="text-sm font-medium text-ink">{award}</p>}
                 <h4 className="mt-1 font-serif text-[1.15rem] leading-snug">{title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-ink-2">{entry.summary}</p>
                 <details className="mt-3 mb-5 text-sm leading-relaxed text-ink-2">
