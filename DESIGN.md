@@ -3,7 +3,7 @@
 ## Thesis
 
 The research section is one short argument: the question and the path that answers it (Measure → Explain → Ground →
-Learn), a sentence or two per step, joined by one line down the left edge. The details live in the publication list and
+Apply), a sentence or two per step, joined by one line down the left edge. The details live in the publication list and
 in the fold-out details of the medical imaging cards, so nothing is told twice. Everything else (publications, experience, honors, the secondary pages) is a plain academic record.
 
 It avoids both category defaults: the photo-plus-news-list template, and the stylized portfolio with a big-number hero.
