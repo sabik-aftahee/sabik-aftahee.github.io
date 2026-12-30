@@ -60,7 +60,7 @@ Export all five from the same character so they line up, ideally square with a t
 
 ## Deploying
 
-Every push to `main` publishes the site at https://pr0ximacent.github.io through `.github/workflows/deploy.yml`. To publish by hand, run the workflow from the **Actions** tab.
+Every push to `main` publishes the site at https://sabik-aftahee.github.io through `.github/workflows/deploy.yml`. To publish by hand, run the workflow from the **Actions** tab.
 
 `npm run build` writes the whole site as plain files to `out/`, so any other static host works too. For another address, change `NEXT_PUBLIC_SITE_URL` in the workflow. Images are served as they are, so save them as WebP at the size they are shown.
 
