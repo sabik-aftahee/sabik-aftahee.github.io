@@ -22,7 +22,7 @@ const personJsonLd = {
     worksFor: { "@type": "Organization", name: "SysModeler, Inc." },
     alumniOf: { "@type": "CollegeOrUniversity", name: experience.education[0].org },
     sameAs: profile.links.map((l) => l.href),
-    knowsAbout: ["Trustworthy AI", "Explainable AI", "Medical imaging", "LLM evaluation", "NeuroAI"],
+    knowsAbout: ["Medical imaging", "Trustworthy AI", "Explainable AI", "LLM evaluation"],
 };
 
 export default function Home() {

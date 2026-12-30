@@ -2,10 +2,10 @@ export const profile = {
     name: "Sabik Aftahee",
     firstName: "Sabik",
     /** Used for the page description and the share image. */
-    lede: "I work on the reliability of AI in high-stakes domains, from cancer imaging to legal question answering. Next, I want to study how biological learning can make AI more reliable.",
-    /** The goal as the CV states it. */
+    lede: "AI engineer and researcher working on medical imaging and on AI that can be trusted in healthcare. Looking for graduate studies in medical imaging.",
+    /** What I am looking for now. */
     seeking:
-        "Aiming to do research on AI that is reliable, well evaluated and safe where errors have real consequences",
+        "Looking for graduate studies in medical imaging, to work on AI that is reliable, well evaluated and safe to use in healthcare",
     email: "sabikaftahee.official@gmail.com",
     /** Files in /public. Each one is linked only if it exists at build time. */
     cvFile: "Sabik_Aftahee_CV.pdf",
@@ -40,16 +40,16 @@ export const about: Prose[] = [
         " in Bangladesh.",
     ],
     [
-        "My interests are trustworthy AI, medical imaging and neuroscience. One question connects them: when can we rely on an AI system whose mistakes carry real costs?",
+        "My interests are medical imaging and trustworthy AI in healthcare. One question connects them: when can we rely on an AI system whose mistakes carry real costs?",
     ],
     [
-        "Today's models score well on benchmarks, yet they still fail in ways that matter. A language model can answer a legal question fluently and still be wrong. An image classifier can reach the right diagnosis without using the evidence a doctor would look at. A report generator can describe findings the X-ray doesn't show. Most of my work so far catches failures like these: I measure reliability against human experts, test whether a model's explanations reflect real evidence, and ground what models generate in their input.",
+        "Today's models score well on benchmarks, yet they still fail in ways that matter. An image classifier can reach the right diagnosis without using the evidence a doctor would look at. A report generator can describe findings the X-ray doesn't show. A language model can answer a legal question fluently and still be wrong. Most of my work so far catches failures like these: I measure reliability against human experts, test whether a model's explanations reflect real evidence, and ground what models generate in their input.",
     ],
     [
         "I also put this into production. At SysModeler, engineers upload aerospace and automotive specifications and get back SysML v2 requirements models that compile; the extraction pipeline I built cut hallucinated requirements from about 86% to under 5%.",
     ],
     [
-        "These methods help, but they work from the outside, patching a system after it is built. Next, I want to study learning itself, starting with how a brain works out which earlier activity deserves credit when feedback arrives late, and what that can teach us about building more reliable AI.",
+        "Next, I'm looking for graduate studies in medical imaging. In my own projects I've rebuilt MRI scans, matched lung CTs, and outlined hearts and brain structures, with a close look at what a good score can hide. I want to learn the field properly, from how a scan is made to how a model should be tested before it is used on patients.",
     ],
 ];
 
@@ -103,11 +103,11 @@ export const steps: Step[] = [
         ],
     },
     {
-        id: "learn",
-        verb: "Learn",
-        question: "How do brains learn when feedback arrives late?",
+        id: "apply",
+        verb: "Apply",
+        question: "Will it still work in a real hospital?",
         body: [
-            "I want to study how neuromodulation and selective neural updating give credit to earlier activity, and what that can teach us about reliable AI.",
+            "In graduate studies, I want to work on medical imaging models that are tested on patients from other hospitals and scanners, and that say when they are unsure.",
         ],
         next: true,
     },

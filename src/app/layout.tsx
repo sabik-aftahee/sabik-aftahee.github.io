@@ -20,23 +20,20 @@ const plexSans = IBM_Plex_Sans({
     style: ["normal", "italic"],
 });
 
-const description =
-    "AI engineer and researcher working on the reliability of AI in high-stakes domains (medical imaging, LLM evaluation, grounded generation), moving toward NeuroAI.";
-
 const shareImage = { url: "/og.png", width: 1200, height: 630, alt: `${profile.name}: ${research.question}` };
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
-    title: `${profile.name}: AI reliability, medical imaging, NeuroAI`,
-    description,
+    title: `${profile.name}: medical imaging and trustworthy AI`,
+    description: profile.lede,
     authors: [{ name: profile.name }],
     openGraph: {
         title: profile.name,
-        description,
+        description: profile.lede,
         type: "profile",
         images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title: profile.name, description, images: [shareImage] },
+    twitter: { card: "summary_large_image", title: profile.name, description: profile.lede, images: [shareImage] },
 };
 
 // Runs before paint so a saved theme choice doesn't flash the wrong colors.
