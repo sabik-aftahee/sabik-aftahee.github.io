@@ -9,7 +9,7 @@ export type TourStop = {
 };
 
 export const greeting =
-    "Hi, I'm Sabik. I work on medical imaging, and on knowing when an AI system can be trusted. Want a one-minute tour?";
+    "Hi, I'm Sabik. I work on making AI safe and reliable, especially for clinical use. Want a one-minute tour?";
 
 export const greetingExpression: Expression = "grin";
 
@@ -30,7 +30,7 @@ export const tourStops: TourStop[] = [
     },
     {
         target: "rerank-rrg",
-        text: "This model writes chest X-ray reports and checks each phrase against the image first. Unsupported content became rarer, but it also mentions fewer real findings.",
+        text: "My latest paper: a model that checks each phrase against the X-ray before it writes a report. It won a Top 10 Poster Presenter Award at ICCIT 2026.",
         expression: "think",
         block: "start",
     },
