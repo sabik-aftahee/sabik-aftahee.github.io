@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile } from "@/content/profile";
 
-export type PageKey = "home" | "medical-imaging" | "projects" | "activities" | "honors";
+export type PageKey = "home" | "projects" | "activities" | "honors";
 
 const nav: { label: string; href: string; page?: PageKey }[] = [
     { label: "About", href: "/#about" },
     { label: "Research", href: "/#research" },
+    { label: "Medical imaging", href: "/#medical-imaging" },
     { label: "Publications", href: "/#publications" },
-    { label: "Medical imaging", href: "/medical-imaging", page: "medical-imaging" },
     { label: "Projects", href: "/projects", page: "projects" },
     { label: "Activities", href: "/activities", page: "activities" },
     { label: "Honors", href: "/honors", page: "honors" },

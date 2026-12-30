@@ -35,10 +35,10 @@ export const tourStops: TourStop[] = [
         block: "center",
     },
     {
-        target: "imaging",
+        target: "imaging-intro",
         text: "I also test models on open MRI, CT and ultrasound scans. One looked too good in a second hospital, until I saw that the drawn outlines gave the answer away.",
         expression: "think",
-        block: "center",
+        block: "start",
     },
     {
         target: "contact-actions",

@@ -9,12 +9,11 @@ import hippocampusFigure from "@/assets/imaging/hippocampus.webp";
 import lungFigure from "@/assets/imaging/lung-registration.webp";
 import mravitExample from "@/assets/imaging/mravit-lime.webp";
 import mravitFigure from "@/assets/imaging/mravit-xai.webp";
-import posterPreview from "@/assets/imaging/rerank-rrg-poster.webp";
 import rerankFigure from "@/assets/imaging/rerank-rrg.webp";
 import skinFigure from "@/assets/imaging/skin-lesion.webp";
 import type { Link, Picture } from "@/content/more";
 
-// Content for /medical-imaging. Papers take their title, authors, venue and paper link from publications.ts.
+// The medical imaging part of the research section. Papers take their title, authors, venue and paper link from publications.ts.
 
 export type Figure = Picture & { caption?: string };
 
@@ -22,6 +21,8 @@ type Body = {
     figure: Figure;
     /** Real images with the model's explanation, shown under the diagram. */
     example?: Figure;
+    /** Shown on the card. The rest opens on request. */
+    summary: string;
     problem: string;
     approach: string;
     /** Give the condition a number was measured under, not only the number. */
@@ -29,7 +30,7 @@ type Body = {
     links: Link[];
 };
 
-export type ImagingPaper = Body & { pubId: string; poster?: Figure & { href: string } };
+export type ImagingPaper = Body & { pubId: string };
 export type ImagingProject = Body & { id: string; title: string; meta: string };
 
 const repo = (name: string) => `https://github.com/pr0ximaCent/${name}`;
@@ -41,6 +42,8 @@ export const imagingPapers: ImagingPaper[] = [
             src: rerankFigure,
             alt: "Rerank-RRG pipeline: phrase extraction, frozen encoders, candidate retrieval, cross-modal reranking and report generation",
         },
+        summary:
+            "Checks retrieved phrases against the X-ray before the report is written. Reports with unsupported content fell from 66.7% to 38.0%, but they also mention fewer of the real findings.",
         problem:
             "A language model that writes a chest X-ray report can describe findings the image doesn't show. Retrieving phrases from real reports first helps, but nothing checks those phrases against the image.",
         approach:
@@ -50,11 +53,6 @@ export const imagingPapers: ImagingPaper[] = [
             { label: "Code", href: repo("LLM-radiology-Report-Generation") },
             { label: "Poster (PDF)", href: "/rerank-rrg-poster.pdf" },
         ],
-        poster: {
-            src: posterPreview,
-            alt: "Conference poster for Rerank-RRG, opens the PDF",
-            href: "/rerank-rrg-poster.pdf",
-        },
     },
     {
         pubId: "mravit-xai",
@@ -67,6 +65,8 @@ export const imagingPapers: ImagingPaper[] = [
             alt: "Two lung cancer tissue images, each next to a copy with the regions that supported the prediction in green",
             caption: "Lung tissue and LIME explanations. Green regions pushed the model towards its answer.",
         },
+        summary:
+            "Reads lung and colon tissue at three scales. 99.90% accuracy, on a random split that is easier than it looks: the dataset holds altered copies of the same images.",
         problem:
             "In a tissue image, both the shape of single cells and their arrangement matter. A standard vision transformer cuts the image into patches of one size and has no built-in way to combine scales.",
         approach:
@@ -86,6 +86,8 @@ export const imagingPapers: ImagingPaper[] = [
             caption:
                 "A glioma and its LIME explanation. Green pushed towards the answer, red against. The green area only touches the tumor's edge, so a correct answer doesn't show that the model found the tumor.",
         },
+        summary:
+            "A small network learns from one more than five times its size. 99.47% accuracy on 1,311 brain scans, 103 of which also appear in the training folder.",
         problem:
             "Networks that classify brain tumors well in MRI are often too large for the hardware a small clinic has, and they don't show what a decision was based on.",
         approach:
@@ -106,6 +108,8 @@ export const imagingProjects: ImagingProject[] = [
             caption:
                 "Four times faster scan. Top: the slice. Bottom: a dark spot added before the simulated scan. From left: full scan, U-Net, unrolled network. Data: OASIS-1.",
         },
+        summary:
+            "At 8 times faster, a U-Net's pictures score better than the naive ones but keep less of a small lesion: 24% against 34% of its contrast.",
         problem:
             "Measuring only a quarter of the data makes an MRI scan four times shorter, but the picture has to be completed. A good quality score doesn't say whether something small was wiped out.",
         approach:
@@ -122,6 +126,8 @@ export const imagingProjects: ImagingProject[] = [
             alt: "Two lung scans on top of each other before and after registration, and a map of how much each part of the lung grows",
             caption: "A test patient. Orange and blue show where the two scans disagree. Data: Learn2Reg, CC BY 4.0.",
         },
+        summary:
+            "Matching two scans of one lung. The average error fell from 14.6 mm to 2.6 mm on three test patients with hand-placed points.",
         problem:
             "Places inside the lung move by centimetres when a patient breathes in. Radiotherapy and follow-up scans need to know where each place went.",
         approach:
@@ -143,6 +149,8 @@ export const imagingProjects: ImagingProject[] = [
             caption:
                 "Bottom: outlines picked at random. In the second hospital, the drawn shape alone gives the diagnosis away. Data: BUS-BRA and BUSI, CC BY 4.0.",
         },
+        summary:
+            "An AUC of 0.984 in a second hospital came from how the outlines were drawn. With plain ovals it fell to 0.828.",
         problem:
             "Models are usually tested on patients from the hospital they learned from. Another hospital has other machines and patients, and other people drawing the outlines.",
         approach:
@@ -160,6 +168,8 @@ export const imagingProjects: ImagingProject[] = [
             caption:
                 "A test slice with simulated coil shading, and networks trained on 30 scans. Blue: cortex. Orange: deep grey matter. White: white matter. Red: fluid. Data: OASIS-1.",
         },
+        summary:
+            "On normal scans, three labelled examples were enough for a network to beat an older statistical method. One example was a gamble.",
         problem:
             "Labelling brain tissue by hand is slow, and a network trained on one scanner can fail on the next. An older statistical method needs few labels and measures brightness again for every scan.",
         approach:
@@ -177,6 +187,7 @@ export const imagingProjects: ImagingProject[] = [
             caption:
                 "Worst, median and best test scan of networks trained on three examples. Yellow: expert. Blue: network. Data: Medical Segmentation Decathlon, CC BY-SA 4.0.",
         },
+        summary: "Three outlines gave a Dice of 0.87. Learning from unlabelled scans first did not reliably help.",
         problem:
             "Outlining the left atrium by hand is slow, so labelled scans are rare. Learning from unlabelled scans first is a popular answer, and a network should also say when it is unsure.",
         approach:
@@ -194,6 +205,7 @@ export const imagingProjects: ImagingProject[] = [
             caption:
                 "The worst of 42 test scans. Blue: front part. Orange: back part. Data: Medical Segmentation Decathlon, CC BY-SA 4.0; image shared under the same license.",
         },
+        summary: "A Dice of 0.87 on 26 unseen people, but the smallest hippocampi came out 6.5% too large.",
         problem:
             "The volume of the hippocampus matters because it shrinks in conditions such as Alzheimer's disease. One average overlap score can hide a few very bad scans, and a good score doesn't guarantee a correct volume.",
         approach:
@@ -211,6 +223,7 @@ export const imagingProjects: ImagingProject[] = [
             caption:
                 "Format example: these heatmaps come from a general photo model, before any training on skin images.",
         },
+        summary: "Three checks that a meaningless heatmap should fail.",
         problem:
             "A heatmap over a skin lesion looks convincing even when it means nothing. Lesions usually sit in the middle of the photo, so a blob drawn in the center would find most of them too.",
         approach:
