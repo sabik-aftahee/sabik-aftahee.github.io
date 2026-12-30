@@ -2,10 +2,10 @@ export const profile = {
     name: "Sabik Aftahee",
     firstName: "Sabik",
     /** Used for the page description and the share image. */
-    lede: "AI engineer and researcher working on medical imaging and on AI that can be trusted in healthcare. Looking for graduate studies in medical imaging.",
-    /** What I am looking for now. */
+    lede: "AI engineer and researcher working on medical imaging and on AI that can be trusted in healthcare.",
+    /** The goal, as an aim: it doesn't say "looking for". */
     seeking:
-        "Looking for graduate studies in medical imaging, to work on AI that is reliable, well evaluated and safe to use in healthcare",
+        "Aiming to do research on AI for medical imaging and healthcare that is reliable, well evaluated and safe where errors have real consequences",
     email: "sabikaftahee.official@gmail.com",
     /** Files in /public. Each one is linked only if it exists at build time. */
     cvFile: "Sabik_Aftahee_CV.pdf",
@@ -49,7 +49,7 @@ export const about: Prose[] = [
         "I also put this into production. At SysModeler, engineers upload aerospace and automotive specifications and get back SysML v2 requirements models that compile; the extraction pipeline I built cut hallucinated requirements from about 86% to under 5%.",
     ],
     [
-        "Next, I'm looking for graduate studies in medical imaging. In my own projects I've rebuilt MRI scans, matched lung CTs, and outlined hearts and brain structures, with a close look at what a good score can hide. I want to learn the field properly, from how a scan is made to how a model should be tested before it is used on patients.",
+        "Next, I want to go deeper into medical imaging through graduate studies. In my own projects I've rebuilt MRI scans, matched lung CTs, and outlined hearts and brain structures, with a close look at what a good score can hide. I want to learn the field properly, from how a scan is made to how a model should be tested before it is used on patients.",
     ],
 ];
 

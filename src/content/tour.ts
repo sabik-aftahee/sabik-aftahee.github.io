@@ -33,7 +33,7 @@ export const tourStops: TourStop[] = [
     },
     {
         target: "contact-actions",
-        text: "Next, I'm looking for graduate studies in medical imaging, to work on models that are properly tested before anyone relies on them. I'd love to hear from you.",
+        text: "Next, I want to go deeper into medical imaging through graduate studies, and work on models that are properly tested before anyone relies on them. I'd love to hear from you.",
         block: "center",
     },
 ];
