@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Avatar } from "@/components/tour/Avatar";
-import { greeting, greetingPose, tourStops } from "@/content/tour";
+import { greeting, greetingExpression, tourStops } from "@/content/tour";
 
 type Phase = "hidden" | "greet" | "tour" | "parked";
 
@@ -72,7 +72,7 @@ function outline(el: HTMLElement) {
     };
 }
 
-/** A short guided tour, led by a drawing of Sabik who has a pose for every stop. Nothing moves between stops. */
+/** A short guided tour, led by a portrait of Sabik with an expression for every stop. Nothing moves between stops. */
 export function Tour() {
     const reduced = useReducedMotion();
     const [phase, setPhase] = useState<Phase>("hidden");
@@ -139,8 +139,8 @@ export function Tour() {
             >
                 {/* only his head fits in the small button */}
                 <span className="block h-11 w-11 overflow-hidden bg-[#f4f4f1] pt-1 sm:h-14 sm:w-14">
-                    <span className="-ml-[33%] block w-[180%]">
-                        <Avatar pose={greetingPose} still />
+                    <span className="-ml-[8%] block w-[116%]">
+                        <Avatar expression={greetingExpression} still />
                     </span>
                 </span>
                 <span className="px-3">Tour</span>
@@ -156,9 +156,9 @@ export function Tour() {
             aria-label="Guided tour"
             className={`${corner} flex w-[calc(100vw-1.5rem)] max-w-[500px] items-stretch`}
         >
-            {/* Light in both themes, because the drawing is black ink. */}
-            <div className="flex w-[112px] shrink-0 items-end bg-[#f4f4f1] pt-3 sm:w-[164px]">
-                <Avatar pose={phase === "tour" ? stop.pose : greetingPose} still={reduced} />
+            {/* Light in both themes, so his dark hair stands out. */}
+            <div className="flex w-[112px] shrink-0 items-end bg-[#f4f4f1] sm:w-[164px]">
+                <Avatar expression={phase === "tour" ? stop.expression : greetingExpression} still={reduced} />
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
