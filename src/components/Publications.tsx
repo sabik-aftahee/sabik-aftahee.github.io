@@ -53,8 +53,8 @@ export function Publications() {
     return (
         <Section id="publications" title="Publications">
             <p className="text-[15px] text-ink-2">
-                {pubStats.published} published in 2025, {pubStats.presented} presented in 2026, {pubStats.inReview} under
-                review, {pending.length - pubStats.presented - pubStats.inReview} in preparation.
+                {pubStats.published} published in 2025, {pubStats.presented} presented and {pubStats.accepted} accepted
+                in 2026, {pubStats.inReview} under review.
             </p>
 
             <ol className="mt-6 divide-y divide-rule">

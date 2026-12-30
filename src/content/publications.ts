@@ -1,5 +1,7 @@
 /** "presented": given at the conference, proceedings not out yet. */
-export type PubStatus = "published" | "presented" | "submitted" | "under-review" | "in-preparation" | "ongoing";
+/** "accepted": accepted, but not known here to have been presented or published. */
+export type PubStatus =
+    "published" | "presented" | "accepted" | "submitted" | "under-review" | "in-preparation" | "ongoing";
 
 export type Publication = {
     id: string;
@@ -43,20 +45,20 @@ export const publications: Publication[] = [
             "Nahiyan Bin Noor",
             "Ishmam Ahmed Solaiman",
         ],
-        venue: "Submitted to Expert Systems with Applications",
-        venueShort: "ESWA, submitted",
-        year: 2025,
-        status: "submitted",
+        venue: "29th International Conference on Computer and Information Technology (ICCIT 2026), accepted",
+        venueShort: "ICCIT 2026, accepted",
+        year: 2026,
+        status: "accepted",
         href: "https://arxiv.org/abs/2511.05627",
     },
     {
         id: "onco-xai",
-        title: "What Makes XAI Trustworthy? A Novel Taxonomy for Healthcare and Oncology in Terms of Robustness, Security, and Fairness",
-        authors: ["Adiba Juowairiah", "Arpita Mallik", ME],
-        venue: "Review, in preparation",
-        venueShort: "In preparation",
+        title: "Beyond Explainability: A Taxonomy and Evaluation Framework for Trustworthy AI Explanations in Oncology",
+        authors: ["Adiba Juoairia", "Arpita Mallik", ME, "Akbar Husnoo"],
+        venue: "Under review at Artificial Intelligence in Medicine (Elsevier)",
+        venueShort: "AIIM, under review",
         year: 2026,
-        status: "in-preparation",
+        status: "under-review",
     },
     {
         id: "mravit-xai",
@@ -178,6 +180,7 @@ export function pubById(id: string): Publication {
 export const pubStats = {
     published: publications.filter((p) => p.status === "published").length,
     presented: publications.filter((p) => p.status === "presented").length,
+    accepted: publications.filter((p) => p.status === "accepted").length,
     inReview: publications.filter((p) => p.status === "submitted" || p.status === "under-review").length,
     sharedTaskPlacings: 4,
 };
