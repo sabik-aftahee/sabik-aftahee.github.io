@@ -70,10 +70,9 @@ export function About({ cvHref, photoSrc }: { cvHref?: string; photoSrc?: string
                         </p>
                     ))}
                     <p>
-                        I&apos;m looking for a PhD position in NeuroAI or healthcare AI.{" "}
                         {cvHref ? (
                             <>
-                                Here&apos;s my{" "}
+                                There&apos;s more in my{" "}
                                 <a className="link text-ink" href={cvHref}>
                                     CV
                                 </a>

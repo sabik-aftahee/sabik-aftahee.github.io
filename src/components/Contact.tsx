@@ -9,7 +9,7 @@ export function Contact({ cvHref, updated }: { cvHref?: string; updated: string 
         >
             <h2 className="font-serif text-[1.75rem] leading-tight tracking-tight">Contact</h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2">
-                {profile.seeking}. If my work fits your lab, I&apos;d be glad to hear from you.
+                If my work fits yours, I&apos;d be glad to hear from you.
             </p>
             <div id="contact-actions" className="mt-6">
                 <p>

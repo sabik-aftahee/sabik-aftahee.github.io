@@ -3,7 +3,9 @@ export const profile = {
     firstName: "Sabik",
     /** Used for the page description and the share image. */
     lede: "I work on the reliability of AI in high-stakes domains, from cancer imaging to legal question answering. Next, I want to study how biological learning can make AI more reliable.",
-    seeking: "Looking for a PhD position in NeuroAI or healthcare AI",
+    /** The goal as the CV states it. */
+    seeking:
+        "Aiming to do research on AI that is reliable, well evaluated and safe where errors have real consequences",
     email: "sabikaftahee.official@gmail.com",
     /** Files in /public. Each one is linked only if it exists at build time. */
     cvFile: "Sabik_Aftahee_CV.pdf",
@@ -47,7 +49,7 @@ export const about: Prose[] = [
         "I also put this into production. At SysModeler, engineers upload aerospace and automotive specifications and get back SysML v2 requirements models that compile; the extraction pipeline I built cut hallucinated requirements from about 86% to under 5%.",
     ],
     [
-        "These methods help, but they work from the outside, patching a system after it is built. For my PhD I want to study learning itself, starting with how a brain works out which earlier activity deserves credit when feedback arrives late, and what that can teach us about building more reliable AI.",
+        "These methods help, but they work from the outside, patching a system after it is built. Next, I want to study learning itself, starting with how a brain works out which earlier activity deserves credit when feedback arrives late, and what that can teach us about building more reliable AI.",
     ],
 ];
 
@@ -111,9 +113,9 @@ export const steps: Step[] = [
     },
 ];
 
-/** Below the path: the way to the medical imaging page. */
-export const imagingTeaser =
-    "I also build and test models on open MRI, CT and ultrasound scans: reconstruction, registration, segmentation, and whether a model still works in a second hospital.";
+/** Opens the medical imaging part of the research section. */
+export const imagingIntro =
+    "Papers and independent projects on X-rays, CT, MRI, ultrasound and tissue slides, with a close look at what a good score can hide.";
 
 export const experience = {
     research: [
@@ -122,7 +124,7 @@ export const experience = {
             role: "Research Assistant (remote)",
             with: "Dr. Akbar Husnoo",
             period: "May 2026 – present",
-            body: "Taxonomy and evaluation framework for trustworthy explainable AI in oncology.",
+            body: "Co-authored a taxonomy and evaluation framework for trustworthy explainable AI in oncology: 3 dimensions, 12 categories, 36 criteria and 132 candidate metrics.",
         },
         {
             org: "SocialMind Lab",
@@ -141,21 +143,21 @@ export const experience = {
         {
             org: "SysModeler, Inc.",
             role: "AI Engineer",
-            period: "Jul 2025 – present",
-            body: "Production LLM pipelines for model-based systems engineering.",
+            period: "Nov 2025 – present",
+            body: "Designed the AI agent for engineering models: a router, six specialist agents and retrieval over more than 220 domain documents. Raised requirement coverage from 13% to 96% and cut hallucinations from 86% to under 5%.",
         },
         {
             org: "RoboFication LLC",
             role: "Junior Software Engineer",
             period: "Jul 2025 – Nov 2025",
-            body: "Backend services in Node.js and FastAPI: authentication, REST APIs, Stripe payments, admin dashboards.",
+            body: "Grounded a tool-calling chatbot with vector search and a knowledge graph, and built validated, tested FastAPI services around it.",
         },
     ],
     education: [
         {
             org: "Chittagong University of Engineering and Technology (CUET)",
             role: "B.Sc. in Computer Science & Engineering",
-            period: "2021 – 2025",
+            period: "2020 – 2025",
             body: "CGPA 3.71 / 4.00. Thesis on multimodal natural-disaster identification with transformers and multimodal fusion.",
         },
         {
