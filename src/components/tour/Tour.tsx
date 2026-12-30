@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { Scan, SLICES } from "@/components/tour/Scan";
-import { greeting, tourStops } from "@/content/tour";
+import { Avatar } from "@/components/tour/Avatar";
+import { greeting, greetingPose, tourStops } from "@/content/tour";
 
 type Phase = "hidden" | "greet" | "tour" | "parked";
 
 const SEEN_KEY = "tour-seen";
-/** Time per slice while the scan moves to the next stop. */
-const SLICE_MS = 70;
 /** Space between an element and the line drawn around it. */
 const OUTLINE_GAP = 12;
 
@@ -74,20 +72,15 @@ function outline(el: HTMLElement) {
     };
 }
 
-/**
- * A short guided tour. The guide is a lung CT from one of Sabik's projects: every stop goes a few slices deeper, from
- * the front of the chest to the spine, so the scan also shows how far along the tour is. Nothing moves between stops.
- */
+/** A short guided tour, led by a drawing of Sabik who has a pose for every stop. Nothing moves between stops. */
 export function Tour() {
     const reduced = useReducedMotion();
     const [phase, setPhase] = useState<Phase>("hidden");
     const [step, setStep] = useState(0);
-    const [slice, setSlice] = useState(0);
     const nextRef = useRef<HTMLButtonElement>(null);
 
     const stop = tourStops[step];
     const last = step === tourStops.length - 1;
-    const goal = phase === "tour" ? Math.round(((step + 1) * (SLICES - 1)) / tourStops.length) : 0;
 
     // First visit: offer the tour. Returning visitors just get the small button.
     useEffect(() => {
@@ -95,13 +88,6 @@ export function Tour() {
         const timer = window.setTimeout(() => setPhase(seen ? "parked" : "greet"), seen ? 400 : 1400);
         return () => window.clearTimeout(timer);
     }, []);
-
-    // Move through the scan one slice at a time until it reaches the depth of the current stop.
-    useEffect(() => {
-        if (reduced || slice === goal) return;
-        const timer = window.setTimeout(() => setSlice(slice + Math.sign(goal - slice)), SLICE_MS);
-        return () => window.clearTimeout(timer);
-    }, [reduced, slice, goal]);
 
     // Scroll the page to what the tour is talking about and outline it; the target is outside this component.
     useEffect(() => {
@@ -114,7 +100,6 @@ export function Tour() {
 
     const park = () => {
         markSeen();
-        setSlice(0);
         setPhase("parked");
     };
 
@@ -152,7 +137,12 @@ export function Tour() {
                 onClick={() => setPhase("greet")}
                 className={`${corner} flex cursor-pointer items-center text-sm text-ink hover:bg-paper-2`}
             >
-                <Scan slice={0} className="w-11 sm:w-14" />
+                {/* only his head fits in the small button */}
+                <span className="block h-11 w-11 overflow-hidden bg-[#f4f4f1] pt-1 sm:h-14 sm:w-14">
+                    <span className="-ml-[33%] block w-[180%]">
+                        <Avatar pose={greetingPose} still />
+                    </span>
+                </span>
                 <span className="px-3">Tour</span>
             </button>
         );
@@ -166,9 +156,9 @@ export function Tour() {
             aria-label="Guided tour"
             className={`${corner} flex w-[calc(100vw-1.5rem)] max-w-[500px] items-stretch`}
         >
-            {/* Black like a scan viewer, so the scan can sit in a panel of any height. */}
-            <div className="flex w-[104px] shrink-0 items-center bg-black sm:w-[168px]">
-                <Scan slice={reduced ? goal : slice} className="w-full" />
+            {/* Light in both themes, because the drawing is black ink. */}
+            <div className="flex w-[112px] shrink-0 items-end bg-[#f4f4f1] pt-3 sm:w-[164px]">
+                <Avatar pose={phase === "tour" ? stop.pose : greetingPose} still={reduced} />
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
