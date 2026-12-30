@@ -36,15 +36,15 @@ Both are checked at build time, so a missing file never becomes a broken link.
 
 ## The tour
 
-`src/components/tour/Tour.tsx` runs it. The guide is a real lung CT from the lung registration project: each stop goes a few slices deeper, from the front of the chest to the spine, and a line draws itself once around the part of the page the text is about.
+`src/components/tour/Tour.tsx` runs it. The guide is a line drawing of Sabik with a pose for each stop. He closes his eyes and opens them in the new pose, and a line draws itself once around the part of the page the text is about.
 
 - First visit: a panel _offers_ the tour after 1.4 s ("Show me" or "Not now"). It never blocks the page.
 - After that (stored in `localStorage`), a small "Tour" button waits at the bottom left.
-- Keys: → / Enter next, ← back, Esc close. With `prefers-reduced-motion`, the scan and the page jump to the next stop instead of moving.
+- Keys: → / Enter next, ← back, Esc close. With `prefers-reduced-motion`, the pose and the page change at once.
 
 The text and the stops are in `src/content/tour.ts`. Keep it to five stops, each short enough to read in one go.
 
-The slices are one picture, `src/assets/tour/lung-slices.webp`, made by `scripts/tour-scan.py` from [Learn2Reg Lung CT](https://doi.org/10.5281/zenodo.3835682) (CC BY 4.0). The license asks for a credit, which is the line at the bottom of the home page, so keep that line as long as the scan is used.
+The drawings in `src/assets/tour/` come from [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0, so free to use and change without a credit): three bodies (`shirt`, `laptop`, `coffee`) and two heads (`smile`, `calm`) on the same canvas, so any two fit together. Hair is "Pomp", beard is "Full".
 
 ## Deploying
 

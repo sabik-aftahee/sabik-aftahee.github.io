@@ -15,11 +15,12 @@ It avoids both category defaults: the photo-plus-news-list template, and the sty
   highlight. Don't use it for decoration, badges or emphasis.
 - **Type:** Newsreader (serif) for the argument: the question, step names and questions, page and
   section titles. IBM Plex Sans for everything else. No monospace. Numbers use tabular figures.
-- **Shape:** rectangles are square. Circles exist only as the path's nodes. No shadows, no gradients, no pills.
+- **Shape:** rectangles are square. Circles exist only as the path's nodes (and in the guide's drawing). No shadows, no gradients, no pills.
 - **Motion:** something moves only when the reader does something, and then it stops. Two movements exist, both in the
-  tour: the scan goes to the next depth, and a line draws itself once around the current element. No bounce, no idle
+  tour: the guide blinks into his next pose, and a line draws itself once around the current element. No bounce, no idle
   loops, no typing effect, no fade-in on scroll.
-- **Pictures:** real scans, figures and results from the projects. No cartoon characters or drawn mascots.
+- **Pictures:** real scans, figures and results from the projects. The one character is the tour's guide, drawn by an
+  illustrator in black ink. Never draw a face in code, and never put a scan in place of the person.
 - **Labels:** one label per intent. The CV is always "CV (PDF)"; repeated link types share a name ("Video", "Code",
   "Live demo", "PDF").
 - **Numbering** only where there is a real sequence: the four steps, and the bibliography.
