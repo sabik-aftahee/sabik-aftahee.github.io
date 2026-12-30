@@ -10,7 +10,7 @@ export function About({ cvHref, photoSrc }: { cvHref?: string; photoSrc?: string
             id="about"
             className="grid scroll-mt-28 gap-x-16 gap-y-10 pt-10 pb-16 sm:pt-16 sm:pb-20 lg:scroll-mt-20 lg:grid-cols-[250px_minmax(0,1fr)]"
         >
-            <div>
+            <div id="current-work" className="scroll-mt-28 self-start">
                 {photoSrc && (
                     <Image
                         src={photoSrc}

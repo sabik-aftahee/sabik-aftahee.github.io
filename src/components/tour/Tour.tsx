@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { Avatar } from "@/components/tour/Avatar";
-import { type AvatarSprites, greeting, tourStops } from "@/content/tour";
+import { Scan, SLICES } from "@/components/tour/Scan";
+import { greeting, tourStops } from "@/content/tour";
 
 type Phase = "hidden" | "greet" | "tour" | "parked";
 
 const SEEN_KEY = "tour-seen";
-const TYPE_MS = 18;
+/** Time per slice while the scan moves to the next stop. */
+const SLICE_MS = 70;
+/** Space between an element and the line drawn around it. */
+const OUTLINE_GAP = 12;
 
 function subscribeReducedMotion(onChange: () => void) {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,86 +43,93 @@ function markSeen() {
     }
 }
 
-export function Tour({ sprites }: { sprites?: AvatarSprites }) {
+/** Draws a line around an element and keeps it in place when the page's layout changes. Returns the cleanup. */
+function outline(el: HTMLElement) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const path = document.createElementNS(ns, "path");
+    svg.setAttribute("class", "tour-outline no-print");
+    svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("pathLength", "1");
+    svg.append(path);
+
+    const place = () => {
+        const box = el.getBoundingClientRect();
+        const [w, h] = [box.width + 2 * OUTLINE_GAP, box.height + 2 * OUTLINE_GAP];
+        svg.style.left = `${box.left + window.scrollX - OUTLINE_GAP}px`;
+        svg.style.top = `${box.top + window.scrollY - OUTLINE_GAP}px`;
+        svg.setAttribute("width", String(w));
+        svg.setAttribute("height", String(h));
+        path.setAttribute("d", `M0 0 H${w} V${h} H0 Z`);
+    };
+    place();
+    document.body.append(svg);
+
+    const observer = new ResizeObserver(place);
+    observer.observe(document.body);
+    observer.observe(el);
+    return () => {
+        observer.disconnect();
+        svg.remove();
+    };
+}
+
+/**
+ * A short guided tour. The guide is a lung CT from one of Sabik's projects: every stop goes a few slices deeper, from
+ * the front of the chest to the spine, so the scan also shows how far along the tour is. Nothing moves between stops.
+ */
+export function Tour() {
     const reduced = useReducedMotion();
     const [phase, setPhase] = useState<Phase>("hidden");
     const [step, setStep] = useState(0);
-    const [typed, setTyped] = useState(0);
+    const [slice, setSlice] = useState(0);
     const nextRef = useRef<HTMLButtonElement>(null);
 
     const stop = tourStops[step];
-    const text = phase === "greet" ? greeting : phase === "tour" ? stop.text : "";
-    const shown = reduced ? text.length : Math.min(typed, text.length);
-    const typing = shown < text.length;
-    const expression = phase === "greet" ? "wave" : phase === "tour" ? stop.expression : "neutral";
+    const last = step === tourStops.length - 1;
+    const goal = phase === "tour" ? Math.round(((step + 1) * (SLICES - 1)) / tourStops.length) : 0;
 
-    // First visit: pop up and offer the tour. Returning visitors just get the quiet launcher.
+    // First visit: offer the tour. Returning visitors just get the small button.
     useEffect(() => {
         const seen = readSeen();
-        const timer = window.setTimeout(
-            () => {
-                setTyped(0);
-                setPhase(seen ? "parked" : "greet");
-            },
-            seen ? 400 : 1400,
-        );
+        const timer = window.setTimeout(() => setPhase(seen ? "parked" : "greet"), seen ? 400 : 1400);
         return () => window.clearTimeout(timer);
     }, []);
 
-    // Typewriter for the speech bubble; one character per tick until the line is complete.
+    // Move through the scan one slice at a time until it reaches the depth of the current stop.
     useEffect(() => {
-        if (reduced || !typing) return;
-        const timer = window.setInterval(() => setTyped((n) => n + 1), TYPE_MS);
-        return () => window.clearInterval(timer);
-    }, [reduced, typing, phase, step]);
+        if (reduced || slice === goal) return;
+        const timer = window.setTimeout(() => setSlice(slice + Math.sign(goal - slice)), SLICE_MS);
+        return () => window.clearTimeout(timer);
+    }, [reduced, slice, goal]);
 
-    // Scroll the page to what the avatar is talking about and outline it; the target is outside this component.
+    // Scroll the page to what the tour is talking about and outline it; the target is outside this component.
     useEffect(() => {
         if (phase !== "tour") return;
         const el = document.getElementById(stop.target);
         if (!el) return;
         el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: stop.block ?? "start" });
-        el.setAttribute("data-tour-focus", "");
-        return () => el.removeAttribute("data-tour-focus");
+        return outline(el);
     }, [phase, stop, reduced]);
-
-    const begin = () => {
-        setStep(0);
-        setTyped(0);
-        setPhase("tour");
-        nextRef.current?.focus();
-    };
-
-    const reopen = () => {
-        setTyped(0);
-        setPhase("greet");
-    };
 
     const park = () => {
         markSeen();
+        setSlice(0);
         setPhase("parked");
     };
 
     const next = () => {
-        // "Show me" is an explicit choice, so it starts the tour even mid-greeting.
-        if (phase === "greet") return begin();
-        // During the tour, the first press finishes the line being typed; the next one advances.
-        if (typing) {
-            setTyped(text.length);
-            return;
-        }
-        if (step === tourStops.length - 1) return park();
-        setStep(step + 1);
-        setTyped(0);
+        if (phase === "greet") {
+            setStep(0);
+            setPhase("tour");
+            nextRef.current?.focus();
+        } else if (last) park();
+        else setStep(step + 1);
     };
 
-    const back = () => {
-        if (step === 0) return;
-        setStep(step - 1);
-        setTyped(Number.MAX_SAFE_INTEGER);
-    };
+    const back = () => setStep(Math.max(0, step - 1));
 
-    // Keyboard control while the bubble is open: → / Enter next, ← back, Esc close.
+    // Keyboard control while the panel is open: → / Enter next, ← back, Esc close.
     useEffect(() => {
         if (phase !== "greet" && phase !== "tour") return;
         const onKey = (e: KeyboardEvent) => {
@@ -133,96 +143,76 @@ export function Tour({ sprites }: { sprites?: AvatarSprites }) {
 
     if (phase === "hidden") return null;
 
-    const open = phase === "greet" || phase === "tour";
-    const bubbleKey = phase === "tour" ? `tour-${step}` : phase;
+    const corner = "no-print fixed bottom-3 left-3 z-50 border border-ink bg-paper sm:bottom-6 sm:left-6";
 
-    return (
-        <div className="no-print pointer-events-none fixed bottom-0 left-3 z-50 flex items-end gap-2 sm:left-6">
+    if (phase === "parked") {
+        return (
             <button
                 type="button"
-                onClick={open ? next : reopen}
-                aria-label={open ? "Continue tour" : "Open the guided tour"}
-                className={`group pointer-events-auto relative shrink-0 cursor-pointer transition-[width,height] duration-300 ${
-                    open ? "h-[104px] w-[89px] sm:h-[140px] sm:w-[120px]" : "h-[70px] w-[60px] sm:h-[84px] sm:w-[72px]"
-                } avatar-pop`}
+                onClick={() => setPhase("greet")}
+                className={`${corner} flex cursor-pointer items-center text-sm text-ink hover:bg-paper-2`}
             >
-                <span className="avatar-bob block h-full w-full">
-                    <Avatar expression={expression} talking={open && typing} sprites={sprites} />
-                </span>
-                {!open && (
-                    <span className="absolute bottom-3 left-full ml-2 border border-ink bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                        Take the tour
-                    </span>
-                )}
+                <Scan slice={0} className="w-11 sm:w-14" />
+                <span className="px-3">Tour</span>
             </button>
+        );
+    }
 
-            {open && (
-                <div
-                    key={bubbleKey}
-                    role="dialog"
-                    aria-label="Guided tour"
-                    className="bubble-in pointer-events-auto relative mb-14 w-[min(330px,calc(100vw-130px))] border border-ink bg-paper p-4 sm:mb-20"
-                >
-                    <button
-                        type="button"
-                        onClick={park}
-                        aria-label="Close tour"
-                        className="absolute top-2 right-2 grid h-7 w-7 cursor-pointer place-items-center text-ink-3 hover:bg-paper-2 hover:text-ink"
-                    >
-                        <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
-                            <path
-                                d="M2 2 L10 10 M10 2 L2 10"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
-                                strokeLinecap="round"
-                            />
-                        </svg>
-                    </button>
+    const quiet = "cursor-pointer px-3 py-1.5 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink";
 
-                    <p className="pr-6 text-[15px] leading-relaxed text-ink" aria-hidden="true">
-                        {text.slice(0, shown)}
-                        <span className="invisible">{text.slice(shown)}</span>
-                    </p>
-                    <p className="sr-only" aria-live="polite">
-                        {text}
-                    </p>
+    return (
+        <div
+            role="dialog"
+            aria-label="Guided tour"
+            className={`${corner} flex w-[calc(100vw-1.5rem)] max-w-[500px] items-stretch`}
+        >
+            {/* Black like a scan viewer, so the scan can sit in a panel of any height. */}
+            <div className="flex w-[104px] shrink-0 items-center bg-black sm:w-[168px]">
+                <Scan slice={reduced ? goal : slice} className="w-full" />
+            </div>
 
-                    <div className="mt-3 flex items-center justify-between gap-3">
-                        {phase === "tour" ? (
-                            <span className="text-sm text-ink-3">
-                                {step + 1} / {tourStops.length}
-                            </span>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={park}
-                                className="cursor-pointer text-sm text-ink-2 underline-offset-4 hover:underline"
-                            >
-                                I&apos;ll browse
+            <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
+                <p className="pr-6 text-[15px] leading-normal text-ink" aria-live="polite">
+                    {phase === "greet" ? greeting : stop.text}
+                </p>
+                <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+                    {phase === "greet" ? (
+                        <button type="button" onClick={park} className={`${quiet} -ml-3`}>
+                            Not now
+                        </button>
+                    ) : (
+                        <span className="text-sm text-ink-3">
+                            {step + 1} of {tourStops.length}
+                        </span>
+                    )}
+                    <div className="flex items-center gap-1">
+                        {phase === "tour" && step > 0 && (
+                            <button type="button" onClick={back} className={quiet}>
+                                Back
                             </button>
                         )}
-                        <div className="flex items-center gap-1.5">
-                            {phase === "tour" && step > 0 && (
-                                <button
-                                    type="button"
-                                    onClick={back}
-                                    className="cursor-pointer px-3 py-1.5 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink"
-                                >
-                                    Back
-                                </button>
-                            )}
-                            <button
-                                ref={nextRef}
-                                type="button"
-                                onClick={next}
-                                className="cursor-pointer bg-ink px-3.5 py-1.5 text-sm font-medium text-paper hover:opacity-90"
-                            >
-                                {phase === "greet" ? "Show me" : step === tourStops.length - 1 ? "Done" : "Next"}
-                            </button>
-                        </div>
+                        <button
+                            ref={nextRef}
+                            type="button"
+                            onClick={next}
+                            className="cursor-pointer bg-ink px-3.5 py-1.5 text-sm font-medium text-paper hover:opacity-90"
+                        >
+                            {phase === "greet" ? "Show me" : last ? "Done" : "Next"}
+                        </button>
                     </div>
                 </div>
-            )}
+            </div>
+
+            <button
+                type="button"
+                onClick={park}
+                aria-label="Close tour"
+                className="absolute top-1.5 right-1.5 grid h-7 w-7 cursor-pointer place-items-center text-ink-3 hover:bg-paper-2 hover:text-ink"
+            >
+                <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
+                    <path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+            </button>
         </div>
     );
 }

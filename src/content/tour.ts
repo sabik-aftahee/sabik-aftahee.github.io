@@ -1,49 +1,39 @@
-export type Expression = "neutral" | "wave" | "think" | "proud";
-
-/** Optional drawn avatar (e.g. exported from Picrew): one image per expression plus an open-mouth "talk" frame. */
-export type AvatarSprites = Record<Expression | "talk", string>;
-export const spriteNames: (Expression | "talk")[] = ["neutral", "talk", "wave", "think", "proud"];
-
 export type TourStop = {
-    /** id of the element to scroll to and highlight. */
+    /** id of the element to scroll to and outline. */
     target: string;
     text: string;
-    expression: Expression;
     block?: ScrollLogicalPosition;
 };
 
-export const greeting = "Hi, I'm Sabik. Want a 30-second tour of this page?";
+export const greeting =
+    "Hi, I'm Sabik. I work on medical imaging, and on knowing when an AI system can be trusted. Want a one-minute tour?";
 
+// What I do now, then the imaging work, then what comes next. Five stops at most, each short enough to read in one go.
+// Tall targets align to the top so the panel at the bottom doesn't cover them.
 export const tourStops: TourStop[] = [
     {
-        target: "question",
-        text: "Everything I work on comes back to one question: can we rely on AI when its mistakes are costly?",
-        expression: "neutral",
-        block: "center",
-    },
-    {
-        target: "trajectory",
-        text: "I work on it in steps: measure whether a model holds up, check what evidence it uses, and keep what it writes tied to its input.",
-        expression: "think",
-        // Tall targets align to the top so the speech bubble at the bottom doesn't cover them.
+        target: "current-work",
+        text: "Right now I'm an AI engineer at SysModeler and a research assistant at Deakin University, where I study how to judge AI explanations in cancer care.",
         block: "start",
     },
     {
-        target: "step-ground",
-        text: "My latest paper checks each phrase against the X-ray before a report is written. Reports with unsupported content fell from 66.7% to 38%.",
-        expression: "proud",
-        block: "center",
+        target: "imaging-intro",
+        text: "Medical imaging is what I want to specialize in. I've worked with X-ray, CT, MRI, ultrasound and tissue slides, in three papers and in projects of my own.",
+        block: "start",
     },
     {
-        target: "imaging-intro",
-        text: "I also test models on open MRI, CT and ultrasound scans. One looked too good in a second hospital, until I saw that the drawn outlines gave the answer away.",
-        expression: "think",
+        target: "rerank-rrg",
+        text: "This model writes chest X-ray reports and checks each phrase against the image first. Unsupported content became rarer, but it also mentions fewer real findings.",
+        block: "start",
+    },
+    {
+        target: "lung-ct-registration",
+        text: "On my own I've rebuilt MRI scans, outlined hearts and brains, and matched lung CTs. The scan you're moving through comes from this project.",
         block: "start",
     },
     {
         target: "contact-actions",
-        text: "That's the short version. Thanks for stopping by, and I'd love to hear from you!",
-        expression: "wave",
+        text: "Next, I want to do a master's in medical imaging and work on models that are properly tested before anyone relies on them. I'd love to hear from you.",
         block: "center",
     },
 ];

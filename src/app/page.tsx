@@ -6,7 +6,7 @@ import { ResearchPath } from "@/components/ResearchPath";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Tour } from "@/components/tour/Tour";
 import { experience, profile } from "@/content/profile";
-import { getAssets, getAvatarSprites } from "@/lib/files";
+import { getAssets } from "@/lib/files";
 import { siteUrl } from "@/lib/site";
 
 // Evaluated when the static page is built, so it tracks the last deploy.
@@ -45,7 +45,7 @@ export default function Home() {
                 <Honors />
                 <Contact cvHref={cvHref} updated={updated} />
             </main>
-            <Tour sprites={getAvatarSprites()} />
+            <Tour />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         </>
     );

@@ -4,7 +4,7 @@
  * Design rules (see DESIGN.md):
  * - One grey family (warm-neutral), one accent. The accent means "next" or "you are here": the next step of
  *   the research path, the current page and the tour's highlight. Nothing else.
- * - Rectangles are square. Circles exist only as the research path's nodes and in the avatar artwork.
+ * - Rectangles are square. Circles exist only as the research path's nodes.
  * - Serif for the argument (the question, step and paper titles); sans for everything else. No monospace.
  */
 :root {
@@ -15,8 +15,6 @@
     --ink-3: #6b6b65;
     --rule: #e2e2dd;
     --accent: #c2410c;
-    /* Outline of the avatar's hair; lightened in dark mode so dark hair doesn't vanish into the background. */
-    --avatar-rim: #1d1814;
     color-scheme: light;
 }
 
@@ -29,7 +27,6 @@
         --ink-3: #85847e;
         --rule: #2d2d2a;
         --accent: #f0773f;
-        --avatar-rim: #6e5d52;
         color-scheme: dark;
     }
 }
@@ -42,7 +39,6 @@
     --ink-3: #85847e;
     --rule: #2d2d2a;
     --accent: #f0773f;
-    --avatar-rim: #6e5d52;
     color-scheme: dark;
 }
 
@@ -91,123 +87,29 @@ body {
     text-decoration-color: currentColor;
 }
 
-/* The tour marks the element it is talking about. */
-[data-tour-focus] {
-    outline: 1.5px solid var(--accent);
-    outline-offset: 12px;
+/* The line the tour draws once around what it is talking about, like an outline on a scan. */
+.tour-outline {
+    position: absolute;
+    z-index: 40;
+    overflow: visible;
+    pointer-events: none;
 }
 
-/* ---------- Avatar ---------- */
-
-@keyframes avatar-pop {
-    0% {
-        transform: translateY(115%) scale(0.85);
-    }
-    60% {
-        transform: translateY(-7%) scale(1.03);
-    }
-    80% {
-        transform: translateY(2%) scale(0.99);
-    }
-    100% {
-        transform: translateY(0) scale(1);
-    }
+.tour-outline path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    animation: tour-outline 0.7s cubic-bezier(0.45, 0, 0.2, 1) 0.25s both;
 }
 
-@keyframes avatar-bob {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-2px);
-    }
-}
-
-@keyframes avatar-blink {
-    0%,
-    93%,
-    100% {
-        transform: scaleY(1);
-    }
-    96% {
-        transform: scaleY(0.12);
-    }
-}
-
-@keyframes avatar-wave {
-    0%,
-    100% {
-        rotate: -6deg;
-    }
-    50% {
-        rotate: 16deg;
-    }
-}
-
-@keyframes mouth-open {
-    0%,
-    49.9% {
-        opacity: 1;
-    }
-    50%,
-    100% {
-        opacity: 0;
-    }
-}
-
-@keyframes mouth-closed {
-    0%,
-    49.9% {
-        opacity: 0;
-    }
-    50%,
-    100% {
-        opacity: 1;
-    }
-}
-
-@keyframes bubble-in {
+@keyframes tour-outline {
     from {
-        opacity: 0;
-        transform: translateY(4px);
+        stroke-dashoffset: 1;
     }
     to {
-        opacity: 1;
-        transform: none;
+        stroke-dashoffset: 0;
     }
-}
-
-.avatar-pop {
-    animation: avatar-pop 0.75s cubic-bezier(0.28, 0.84, 0.42, 1) both;
-}
-
-.avatar-bob {
-    animation: avatar-bob 3.2s ease-in-out infinite;
-}
-
-.avatar-eye {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: avatar-blink 4.6s infinite;
-}
-
-.avatar-arm {
-    transform-box: view-box;
-    transform-origin: 105px 132px;
-    animation: avatar-wave 0.9s ease-in-out infinite;
-}
-
-.avatar-talking .mouth-open {
-    animation: mouth-open 0.24s steps(1) infinite;
-}
-
-.avatar-talking .mouth-closed {
-    animation: mouth-closed 0.24s steps(1) infinite;
-}
-
-.bubble-in {
-    animation: bubble-in 0.18s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,13 +117,7 @@ body {
         scroll-behavior: auto;
     }
 
-    .avatar-pop,
-    .avatar-bob,
-    .avatar-eye,
-    .avatar-arm,
-    .bubble-in,
-    .avatar-talking .mouth-open,
-    .avatar-talking .mouth-closed {
+    .tour-outline path {
         animation: none;
     }
 }
